@@ -49,16 +49,17 @@ if st.button("Predict"):
         if col not in input_df.columns:
             input_df[col] = 0
 
-    # Reorder columns
+   # Reorder columns
     input_df = input_df[expected_columns]
 
-   # Scale input
-scaled_input = scaler.transform(input_df)
+    # Scale the input
+    scaled_input = scaler.transform(input_df)
 
-# Predict
-prediction = model.predict(scaled_input)[0]
+    # Make prediction
+    prediction = model.predict(scaled_input)[0]
 
-if prediction == 1:
-    st.error("High Risk of Heart Disease")
-else:
-    st.success("Low Risk of Heart Disease")
+    # Show result
+    if prediction == 1:
+        st.error("⚠️ High Risk of Heart Disease")
+    else:
+        st.success("✅ Low Risk of Heart Disease")
