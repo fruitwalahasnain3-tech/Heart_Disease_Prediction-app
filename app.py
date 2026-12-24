@@ -3,7 +3,7 @@ import pandas as pd
 import joblib
 
 # Load saved model, scaler, and expected columns
-model = joblib.load("KNN_heart.pkl")
+model = joblib.load("Logistic_Regression_heart.pkl")
 scaler = joblib.load("heart_scaler.pkl")
 expected_columns = joblib.load("heart_columns.pkl")
 
