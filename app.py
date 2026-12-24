@@ -52,14 +52,23 @@ if st.button("Predict"):
     # Reorder columns
     input_df = input_df[expected_columns]
 
-    # Scale the input
-    scaled_input = scaler.transform(input_df)
+   # Scale input
+scaled_input = scaler.transform(input_df)
 
-    # Make prediction
-    prediction = model.predict(scaled_input)[0]
+# Predict
+prediction = model.predict(scaled_input)[0]
 
-    # Show result
-    if prediction == 1:
-        st.error("⚠️ High Risk of Heart Disease")
-    else:
-        st.success("✅ Low Risk of Heart Disease")
+st.write("Model Input:", input_df)
+st.write("Scaled Input:", scaled_input)
+
+st.write("Prediction:", prediction)
+
+if hasattr(model, "predict_proba"):
+    probability = model.predict_proba(scaled_input)[0]
+    st.write("Class Probabilities:", probability)
+    st.write("Model Classes:", model.classes_)
+
+if prediction == 1:
+    st.error("High Risk of Heart Disease")
+else:
+    st.success("Low Risk of Heart Disease")
